@@ -1,0 +1,16 @@
+{
+  "name": "mariabonita-sync",
+  "version": "1.0.0",
+  "description": "Automation for Maria Bonita catalog",
+  "main": "scripts/sync.js",
+  "type": "module",
+  "scripts": {
+    "sync": "node scripts/sync.js"
+  },
+  "dependencies": {
+    "@google/generative-ai": "^0.1.0",
+    "cloudinary": "^2.0.0",
+    "dotenv": "^16.4.0",
+    "googleapis": "^133.0.0"
+  }
+}
