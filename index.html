@@ -45,17 +45,17 @@
             <div class="splide__track">
                 <ul class="splide__list">
                     <li class="splide__slide">
-                        <img src="https://images.unsplash.com/photo-1535632066927-ab7c9ab60908?q=80&w=2000" alt="Slider 1">
-                        <div class="absolute inset-0 bg-black/20 flex flex-col items-center justify-center text-white">
-                            <h2 class="text-6xl font-serif mb-4">Piezas Únicas</h2>
-                            <p class="text-sm tracking-[0.3em] uppercase">Artesanía con alma</p>
+                        <img src="img/collar_001.jpg" alt="Colección Maria Bonita">
+                        <div class="absolute inset-0 bg-black/20 flex flex-col items-center justify-center text-white text-center px-4">
+                            <h2 class="text-4xl md:text-6xl font-serif mb-4">Piezas Únicas</h2>
+                            <p class="text-[10px] md:text-sm tracking-[0.3em] uppercase">Artesanía con alma</p>
                         </div>
                     </li>
                     <li class="splide__slide">
-                        <img src="https://images.unsplash.com/photo-1611085507273-212bb29579a1?q=80&w=2000" alt="Slider 2">
-                        <div class="absolute inset-0 bg-black/20 flex flex-col items-center justify-center text-white">
-                            <h2 class="text-6xl font-serif mb-4">Colección Selene</h2>
-                            <p class="text-sm tracking-[0.3em] uppercase">Brillo Natural</p>
+                        <img src="img/collar_002.jpg" alt="Joyas Artesanales">
+                        <div class="absolute inset-0 bg-black/20 flex flex-col items-center justify-center text-white text-center px-4">
+                            <h2 class="text-4xl md:text-6xl font-serif mb-4">Colección Selene</h2>
+                            <p class="text-[10px] md:text-sm tracking-[0.3em] uppercase">Brillo Natural</p>
                         </div>
                     </li>
                 </ul>
@@ -104,10 +104,12 @@
         createApp({
             setup() {
                 const productos = ref([
-                    { id: 1, nombre: 'Gargantilla Aura', tag: 'Piedra Natural', precio: 25, foto: 'https://images.unsplash.com/photo-1515562141207-7a88fb7ce338?w=800', stock: '1' },
-                    { id: 2, nombre: 'Collar Selene', tag: 'Plata', precio: 25, foto: 'https://images.unsplash.com/photo-1599643478518-a784e5dc4c8f?w=800', stock: '1' },
-                    { id: 3, nombre: 'Medalla Venus', tag: 'Oro', precio: 25, foto: 'https://images.unsplash.com/photo-1611085507273-212bb29579a1?w=800', stock: '0' },
-                    { id: 4, nombre: 'Collar Ámbar', tag: 'Atemporal', precio: 25, foto: 'https://images.unsplash.com/photo-1535632066927-ab7c9ab60908?w=800', stock: '1' }
+                    { id: 1, nombre: 'Collar Artesanal 001', tag: 'Nueva Colección', precio: 25, foto: 'img/collar_001.jpg', stock: '1' },
+                    { id: 2, nombre: 'Collar Artesanal 002', tag: 'Pieza Única', precio: 25, foto: 'img/collar_002.jpg', stock: '1' },
+                    { id: 3, nombre: 'Collar Artesanal 003', tag: 'Diseño Original', precio: 25, foto: 'img/collar_003.jpg', stock: '1' },
+                    { id: 4, nombre: 'Collar Artesanal 004', tag: 'Hecho a Mano', precio: 25, foto: 'img/collar_004.jpg', stock: '0' },
+                    { id: 5, nombre: 'Collar Artesanal 005', tag: 'Piedras Naturales', precio: 25, foto: 'img/collar_005.jpg', stock: '1' },
+                    { id: 6, nombre: 'Collar Artesanal 006', tag: 'Minimalista', precio: 25, foto: 'img/collar_006.jpg', stock: '1' }
                 ])
                 const loading = ref(false)
 
