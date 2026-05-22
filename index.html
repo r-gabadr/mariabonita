@@ -30,7 +30,7 @@
             <div class="hidden md:flex gap-8 text-[10px] tracking-[0.2em] uppercase">
                 <a href="#" class="hover:text-stone-500 transition-colors">Inicio</a>
                 <a href="#catalogo" class="hover:text-stone-500 transition-colors">Colección</a>
-                <a href="#" class="hover:text-stone-500 transition-colors">Sobre Mí</a>
+                <a href="https://www.instagram.com/mariabonitapiezasunicas/" target="_blank" class="hover:text-stone-500 transition-colors">Instagram</a>
             </div>
             <div class="flex gap-4">
                 <a href="https://www.instagram.com/mariabonitapiezasunicas/" target="_blank" class="text-stone-500 hover:text-stone-900 flex items-center gap-2">
@@ -40,22 +40,15 @@
             </div>
         </nav>
 
-        <!-- Slider Section -->
+        <!-- Slider Section (Imagen de Marca) -->
         <section class="splide pt-20" id="main-slider">
             <div class="splide__track">
                 <ul class="splide__list">
                     <li class="splide__slide">
-                        <img src="img/collar_001.jpg" alt="Colección Maria Bonita">
-                        <div class="absolute inset-0 bg-black/20 flex flex-col items-center justify-center text-white text-center px-4">
-                            <h2 class="text-4xl md:text-6xl font-serif mb-4">Piezas Únicas</h2>
-                            <p class="text-[10px] md:text-sm tracking-[0.3em] uppercase">Artesanía con alma</p>
-                        </div>
-                    </li>
-                    <li class="splide__slide">
-                        <img src="img/collar_002.jpg" alt="Joyas Artesanales">
-                        <div class="absolute inset-0 bg-black/20 flex flex-col items-center justify-center text-white text-center px-4">
-                            <h2 class="text-4xl md:text-6xl font-serif mb-4">Colección Selene</h2>
-                            <p class="text-[10px] md:text-sm tracking-[0.3em] uppercase">Brillo Natural</p>
+                        <img src="img/collar_001.jpg" alt="Maria Bonita Lifestyle">
+                        <div class="absolute inset-0 bg-black/30 flex flex-col items-center justify-center text-white text-center px-4">
+                            <h2 class="text-5xl md:text-7xl font-serif mb-4 tracking-tighter">Piezas con Alma</h2>
+                            <p class="text-[10px] md:text-xs tracking-[0.4em] uppercase border-b border-white/40 pb-2">Colección Artesanal 2026</p>
                         </div>
                     </li>
                 </ul>
@@ -65,14 +58,20 @@
         <!-- Catalog Section -->
         <main id="catalogo" class="max-w-7xl mx-auto px-6 py-24">
             <div class="text-center mb-16">
-                <h3 class="text-4xl font-serif mb-4 italic">Nuestras Piezas</h3>
+                <h3 class="text-4xl font-serif mb-4 italic tracking-tight">Nuestras Piezas</h3>
                 <div class="w-12 h-[1px] bg-stone-300 mx-auto"></div>
             </div>
 
-            <div v-if="loading" class="text-center py-20 text-stone-400 animate-pulse italic">Cargando colección...</div>
+            <!-- Botones de Filtro Dinámicos -->
+            <div v-if="uniqueTags.length > 0" class="flex justify-center gap-6 mb-12 text-[9px] tracking-[0.2em] uppercase">
+                <button @click="filtro = 'todos'" :class="filtro === 'todos' ? 'text-stone-900 font-bold border-b border-stone-900' : 'text-stone-400'">Todos</button>
+                <button v-for="tag in uniqueTags" @click="filtro = tag" :class="filtro === tag ? 'text-stone-900 font-bold border-b border-stone-900' : 'text-stone-400'">{{ tag }}</button>
+            </div>
+
+            <div v-if="loading" class="text-center py-20 text-stone-400 animate-pulse italic">Sincronizando con el taller...</div>
             
             <div v-else class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-x-8 gap-y-16">
-                <div v-for="p in productos" :key="p.id" class="group relative">
+                <div v-for="p in productosFiltrados" :key="p.id" class="group relative">
                     <div class="aspect-[3/4] overflow-hidden bg-stone-100 mb-6 relative">
                         <img :src="p.foto" :alt="p.nombre" class="w-full h-full object-cover transition-transform duration-1000 group-hover:scale-110">
                         <div v-if="p.stock === '0'" class="absolute inset-0 bg-stone-100/60 flex items-center justify-center">
@@ -84,7 +83,7 @@
                         <div class="flex items-center gap-3">
                             <span class="text-xs tracking-widest text-stone-400 uppercase">{{ p.tag }}</span>
                             <span class="w-1 h-1 rounded-full bg-stone-300"></span>
-                            <span class="text-sm font-medium">25€</span>
+                            <span class="text-sm font-medium">{{ p.precio }}€</span>
                         </div>
                     </div>
                     <a :href="generarWhatsapp(p)" target="_blank" class="mt-6 block w-full py-3 bg-stone-900 text-white text-[10px] tracking-[0.2em] uppercase text-center opacity-0 group-hover:opacity-100 transition-opacity duration-300">
@@ -100,18 +99,56 @@
     </div>
 
     <script>
-        const { createApp, ref, onMounted } = Vue
+        const { createApp, ref, computed, onMounted } = Vue
         createApp({
             setup() {
-                const productos = ref([
-                    { id: 1, nombre: 'Collar Artesanal 001', tag: 'Nueva Colección', precio: 25, foto: 'img/collar_001.jpg', stock: '1' },
-                    { id: 2, nombre: 'Collar Artesanal 002', tag: 'Pieza Única', precio: 25, foto: 'img/collar_002.jpg', stock: '1' },
-                    { id: 3, nombre: 'Collar Artesanal 003', tag: 'Diseño Original', precio: 25, foto: 'img/collar_003.jpg', stock: '1' },
-                    { id: 4, nombre: 'Collar Artesanal 004', tag: 'Hecho a Mano', precio: 25, foto: 'img/collar_004.jpg', stock: '0' },
-                    { id: 5, nombre: 'Collar Artesanal 005', tag: 'Piedras Naturales', precio: 25, foto: 'img/collar_005.jpg', stock: '1' },
-                    { id: 6, nombre: 'Collar Artesanal 006', tag: 'Minimalista', precio: 25, foto: 'img/collar_006.jpg', stock: '1' }
-                ])
-                const loading = ref(false)
+                // CAMBIA ESTO POR TU URL DE "PUBLICAR EN LA WEB > CSV" DE GOOGLE SHEETS
+                const SHEET_CSV_URL = 'https://docs.google.com/spreadsheets/d/e/2PACX-1vT7O9W9A-Wk0pYQ7Y-Xh-N5X-Y5Y5Y5Y5Y5Y5Y5Y5Y5Y5Y/pub?output=csv'
+                
+                const productos = ref([])
+                const loading = ref(true)
+                const filtro = ref('todos')
+
+                const cargarDatos = async () => {
+                    try {
+                        const res = await fetch(SHEET_CSV_URL)
+                        if (!res.ok) throw new Error('No se pudo conectar con el Sheet')
+                        const csvText = await res.text()
+                        
+                        const lines = csvText.split('\n').slice(1)
+                        productos.value = lines.map(line => {
+                            const cols = line.split(',')
+                            return {
+                                id: cols[0]?.trim(),
+                                nombre: cols[1]?.trim(),
+                                tag: cols[2]?.trim(),
+                                precio: cols[3]?.trim() || '25',
+                                foto: cols[4]?.trim(),
+                                stock: cols[5]?.trim()
+                            }
+                        }).filter(p => p.nombre)
+                    } catch (e) {
+                        console.error('Error cargando Sheet, usando backup local:', e)
+                        // Mock data para que veas algo si el link no va
+                        productos.value = [
+                            { id: '1', nombre: 'Collar Artesanal 001', tag: 'Nueva Colección', precio: '25', foto: 'img/collar_001.jpg', stock: '1' },
+                            { id: '2', nombre: 'Collar Artesanal 002', tag: 'Pieza Única', precio: '25', foto: 'img/collar_002.jpg', stock: '1' },
+                            { id: '3', nombre: 'Collar Artesanal 003', tag: 'Diseño Original', precio: '25', foto: 'img/collar_003.jpg', stock: '1' }
+                        ]
+                    } finally {
+                        loading.value = false
+                    }
+                }
+
+                const uniqueTags = computed(() => {
+                    const tags = productos.value.map(p => p.tag).filter(t => t)
+                    return [...new Set(tags)]
+                })
+
+                const productosFiltrados = computed(() => {
+                    if (filtro.value === 'todos') return productos.value
+                    return productos.value.filter(p => p.tag === filtro.value)
+                })
 
                 const generarWhatsapp = (p) => {
                     const mensaje = encodeURIComponent(`¡Hola Maria Bonita! Me gustaría pedir el collar "${p.nombre}".`)
@@ -119,6 +156,7 @@
                 }
 
                 onMounted(() => {
+                    cargarDatos();
                     new Splide('#main-slider', {
                         type: 'fade',
                         rewind: true,
@@ -129,7 +167,7 @@
                     }).mount();
                 })
 
-                return { productos, loading, generarWhatsapp }
+                return { productos, loading, filtro, uniqueTags, productosFiltrados, generarWhatsapp }
             }
         }).mount('#app')
     </script>
